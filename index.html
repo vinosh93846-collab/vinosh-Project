@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Show-Up</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>ShowUp</h1>
+            <div id="wallet-balance">Balance: 🪙 <span id="balance">100</span></div>
+        </header>
+
+        <main>
+            <div id="role-selector" class="card">
+                <h3>Who are you?</h3>
+                <div class="btn-group">
+                    <button onclick="setRole('A')" class="btn-outline">I am User A (Arrived)</button>
+                    <button onclick="setRole('B')" class="btn-outline">I am User B (Scanning)</button>
+                </div>
+            </div>
+
+            <div id="view-user-a" class="card hidden">
+                <h2>Generate Proof</h2>
+                <p>You have staked 🪙 20.</p>
+                <p class="status-text">📍 Verifying Location...</p>
+                <div id="qrcode-container"></div>
+                <p class="small-text">Show this to your date to unlock your refund.</p>
+            </div>
+
+            <div id="view-user-b" class="card hidden">
+                <h2>Verify Date</h2>
+                <p>Scan User A's code to prove you met.</p>
+                <div id="reader" style="width: 100%;"></div>
+                <button id="start-scan-btn" class="btn-primary">📷 Start Camera</button>
+            </div>
+
+            <div id="view-success" class="card hidden">
+                <div class="success-animation">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h2>You Showed Up!</h2>
+                <p>Your 🪙 20 stake has been refunded.</p>
+                <p>Reliability Score: +5 points</p>
+                <button onclick="location.reload()" class="btn-secondary">Done</button>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
